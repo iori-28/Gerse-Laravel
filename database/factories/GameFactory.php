@@ -12,8 +12,6 @@ use Illuminate\Support\Str;
 class GameFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -22,8 +20,10 @@ class GameFactory extends Factory
 
         return [
             'title' => $title,
+            // Set here because seeding runs WithoutModelEvents, so the model's saving hook is skipped
             'slug' => Str::slug($title),
-            'genre' => fake()->randomElement(['Action', 'Adventure', 'RPG', 'Puzzle', 'Racing', 'Sports', 'Strategy', 'Education']),
+            'genre' => fake()->randomElement(Game::GENRES),
+            'age_rating' => fake()->randomElement([3, 7, 12]),
             'price' => fake()->randomElement([0, 49000, 99000, 149000, 199000, 299000]),
             'rating' => fake()->randomFloat(1, 3, 5),
             'description' => fake()->paragraph(3),

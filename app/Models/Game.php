@@ -2,17 +2,24 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Game extends Model
 {
     use HasFactory;
 
+    public const GENRES = ['Action', 'Adventure', 'RPG', 'Puzzle', 'Racing', 'Sports', 'Strategy', 'Education'];
+
+    public const AGE_RATINGS = [3, 7, 12, 16, 18];
+
     protected $fillable = [
         'title',
         'genre',
+        'age_rating',
         'price',
         'rating',
         'cover_image',
@@ -24,6 +31,7 @@ class Game extends Model
     {
         return [
             'price' => 'integer',
+            'age_rating' => 'integer',
             'rating' => 'decimal:1',
             'is_featured' => 'boolean',
         ];
@@ -41,5 +49,17 @@ class Game extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    // "Free" or "Rp 149.000"
+    protected function priceLabel(): Attribute
+    {
+        return Attribute::get(fn () => $this->price === 0 ? 'Free' : 'Rp '.number_format($this->price, 0, ',', '.'));
+    }
+
+    // Full public URL of the cover, or null when there is none
+    protected function coverUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->cover_image ? Storage::disk('public')->url($this->cover_image) : null);
     }
 }

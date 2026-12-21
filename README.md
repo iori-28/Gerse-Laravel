@@ -1,58 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GameVerse Admin (Gerse-Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+The back office for **GameVerse**, a family-friendly game store. Admins manage the game catalog here, and the storefront ([Gerse-React](../gerse-react)) reads it through a small JSON API.
 
-## About Laravel
+Built for the Funtasya World Web Developer internship test (course material: *Laravel CRUD, back-end dasar*).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<!-- Screenshots: add docs/index.png, docs/form.png, docs/show.png -->
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Full CRUD** for games: list, add, view, edit and delete
+- **Search, filters and sorting**: search by title, filter by genre and by age, sort by newest, title, price or rating. Filters stay in the URL, so pagination keeps them.
+- **Catalog summary**: total games, featured, free to play, games for ages 7 and under, and the average rating, all from a single query
+- **Age ratings** (3+, 7+, 12+, 16+, 18+) so the catalog can stay family-friendly
+- **Cover image upload** with validation (JPG/PNG/WebP, max 2 MB). The old file is deleted when a cover is replaced or a game is deleted.
+- **Friendly URLs** using slugs (`/games/sky-garden-builders`). Titles that would produce the same slug are rejected with a clear message.
+- **Validation** in Form Requests, with errors shown under each field and the input kept
+- **Feedback**: a success message after every change, and a confirmation before deleting
+- **JSON API** for the storefront: `GET /api/games` (paginated, `?genre=` and `?featured=1`) and `GET /api/games/{slug}`
+- **Responsive and accessible**: the table collapses on phones, the page works by keyboard, form fields have labels, and errors are announced to screen readers
+- **18 feature tests** covering CRUD, validation, uploads, filters and the API
 
-## Learning Laravel
+## Tech stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Laravel 13 · PHP 8.3 · MySQL 8.4 · Blade · Tailwind CSS v4 · Vite · PHPUnit
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Modernized from the course
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Laravel 13** instead of older versions: Form Requests with `prepareForValidation`, `Attribute` accessors, `@session` Blade directive, `Route::redirect`
+- **Tailwind CSS v4** with `@theme` brand tokens and `@utility` components (no `tailwind.config.js`)
 
-## Agentic Development
+## Beyond the tutorial
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Slug route keys with a duplicate-slug check
+- Age ratings and an age filter
+- A summary row with catalog statistics
+- A JSON API with an API Resource (`GameResource`) that returns the full cover URL
+- A hand-written, family-friendly demo catalog of 20 fictional games
+- Feature tests for every action, including edge cases (bad query strings, non-image uploads, duplicate titles)
 
-```bash
-composer require laravel/boost --dev
+## Setup (Windows + Laragon)
 
-php artisan boost:install
+```powershell
+git clone <this repo> gerse-laravel
+cd gerse-laravel
+composer install
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create a MySQL database called `gerse_laravel` (for example in HeidiSQL or phpMyAdmin), set `DB_PASSWORD` in `.env` if your MySQL user has one, then:
 
-## Contributing
+```powershell
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Open <http://localhost:8000>. For live CSS reloading while you work, run `npm run dev` next to `php artisan serve`.
 
-## Code of Conduct
+## Tests
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+php artisan test
+```
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The tests use an in-memory SQLite database, so they never touch your MySQL data.
