@@ -6,7 +6,8 @@
     <a href="{{ route('games.index') }}" class="text-sm text-slate-600 hover:text-primary">&larr; Back to games</a>
 
     <article class="mt-4 grid gap-8 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 md:grid-cols-[2fr_3fr]">
-        <x-game-cover :game="$game" class="w-full text-6xl" />
+        {{-- self-start: a stretched aspect-ratio tile would grow wider than its column --}}
+        <x-game-cover :game="$game" class="w-full self-start text-6xl" />
 
         <div class="flex flex-col">
             <div class="flex flex-wrap items-center gap-2">
