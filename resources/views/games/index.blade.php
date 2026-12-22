@@ -103,11 +103,13 @@
                                 <div class="flex items-center gap-3">
                                     <x-game-cover :game="$game" class="w-12 shrink-0 text-lg sm:w-16" />
                                     <div class="min-w-0">
-                                        <a href="{{ route('games.show', $game) }}"
-                                            class="font-medium text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">{{ $game->title }}</a>
-                                        @if ($game->is_featured)
-                                            <x-featured-badge class="ml-1" />
-                                        @endif
+                                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                            <a href="{{ route('games.show', $game) }}"
+                                                class="font-medium text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">{{ $game->title }}</a>
+                                            @if ($game->is_featured)
+                                                <x-featured-badge />
+                                            @endif
+                                        </div>
                                         {{-- Compact details for small screens, where those columns are hidden --}}
                                         <p class="mt-0.5 text-xs text-slate-500 md:hidden">
                                             {{ $game->genre }} · Ages {{ $game->age_rating }}+<span class="sm:hidden"> ·
