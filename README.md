@@ -1,6 +1,6 @@
 # GameVerse Admin (Gerse-Laravel)
 
-The back office for **GameVerse**, a family-friendly game store. Admins manage the game catalog here, and the storefront ([Gerse-React](https://github.com/iori-28/Gerse-React)) reads it through a small JSON API. The third part of the project is the marketing landing page ([Gerse-Tailwind](https://github.com/iori-28/Gerse-Tailwind)).
+The back office for **GameVerse**, a family-friendly game store. Admins manage the game catalog here, and the storefront ([Gerse-React](https://github.com/iori-28/Gerse-React), [live demo](https://gameverse-react-alpha.vercel.app/)) can read it through a small JSON API. The third part of the project is the marketing landing page ([Gerse-Tailwind](https://github.com/iori-28/Gerse-Tailwind)).
 
 Built for the Funtasya World Web Developer internship test (course material: *Laravel CRUD, back-end dasar*).
 
