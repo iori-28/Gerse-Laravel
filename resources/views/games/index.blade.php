@@ -5,7 +5,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="font-display text-2xl font-semibold">Games</h1>
-        <p class="mt-1 text-sm text-slate-600">Manage Games in the GameVerse store.</p>
+        <p class="mt-1 text-sm text-slate-600">Manage games in the GameVerse store.</p>
     </div>
 
     {{-- Summary --}}
@@ -111,7 +111,7 @@
                                         {{-- Compact details for small screens, where those columns are hidden --}}
                                         <p class="mt-0.5 text-xs text-slate-500 md:hidden">
                                             {{ $game->genre }} · Ages {{ $game->age_rating }}+<span class="sm:hidden"> ·
-                                                {{ $game->rating }} / 5</span>
+                                                <span class="whitespace-nowrap">{{ $game->rating }} / 5</span></span>
                                         </p>
                                         <x-game-price :game="$game" class="mt-1 text-sm sm:hidden" />
                                     </div>
@@ -129,16 +129,14 @@
                                 / 5</td>
                             <td class="px-4 py-3">
                                 <div class="flex flex-col items-end gap-2 sm:flex-row sm:justify-end">
-                                    <a href="{{ route('games.edit', $game) }}" class="btn-secondary min-h-9 px-3">
-                                        Edit<span class="sr-only"> {{ $game->title }}</span>
-                                    </a>
+                                    <a href="{{ route('games.edit', $game) }}" class="btn-secondary min-h-9 px-3"
+                                        aria-label="Edit {{ $game->title }}">Edit</a>
                                     <form method="POST" action="{{ route('games.destroy', $game) }}"
                                         data-confirm="Delete &quot;{{ $game->title }}&quot;? This cannot be undone.">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-danger min-h-9 px-3">
-                                            Delete<span class="sr-only"> {{ $game->title }}</span>
-                                        </button>
+                                        <button type="submit" class="btn-danger min-h-9 px-3"
+                                            aria-label="Delete {{ $game->title }}">Delete</button>
                                     </form>
                                 </div>
                             </td>

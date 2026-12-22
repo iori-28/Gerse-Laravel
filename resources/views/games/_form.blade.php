@@ -1,5 +1,11 @@
 {{-- Shared by create and edit. Expects $game (a new Game when creating). --}}
 
+@if ($errors->any())
+    <p role="alert" class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        The game was not saved. Please check the highlighted {{ Str::plural('field', $errors->count()) }}. If you chose a cover image, choose it again.
+    </p>
+@endif
+
 <div class="grid gap-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6 md:grid-cols-2">
     <div class="md:col-span-2">
         <label for="title" class="label">Title <span class="text-red-600" aria-hidden="true">*</span></label>

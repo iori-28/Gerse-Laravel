@@ -238,6 +238,7 @@ class GameCrudTest extends TestCase
             ->assertSee('value="Kite Party"', false)
             ->assertSee('value="95"', false)
             ->assertSee('value="https://example.com/kites"', false)
+            ->assertSee('The game was not saved')
             ->assertSee('id="discount_percent-error"', false);
 
         $this->assertSame($cover, $game->fresh()->cover_image);
