@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gerse Admin</title>
+    <title>GameVerse Admin</title>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -21,7 +21,7 @@
                 <span
                     class="grid size-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-white"
                     aria-hidden="true">GV</span>
-                <span class="font-display text-lg font-semibold whitespace-nowrap">Gerse <span
+                <span class="font-display text-lg font-semibold whitespace-nowrap">GameVerse <span
                         class="hidden font-normal text-slate-500 sm:inline">Admin</span></span>
             </a>
             <nav aria-label="Main">
@@ -53,7 +53,7 @@
     </main>
 
     <footer class="mx-auto max-w-6xl px-4 pb-8 text-sm text-slate-500 sm:px-6">
-        Gerse Admin · Catalog back office for the Gerse store
+        GameVerse Admin · Catalog back office for the GameVerse store
     </footer>
 </body>
 

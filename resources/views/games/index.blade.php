@@ -5,7 +5,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="font-display text-2xl font-semibold">Games</h1>
-        <p class="mt-1 text-sm text-slate-600">Manage Games in the Gerse store.</p>
+        <p class="mt-1 text-sm text-slate-600">Manage Games in the GameVerse store.</p>
     </div>
 
     {{-- Summary --}}

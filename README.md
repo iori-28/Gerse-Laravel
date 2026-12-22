@@ -1,6 +1,6 @@
-# Gerse Admin (Gerse-Laravel)
+# GameVerse Admin (Gerse-Laravel)
 
-The back office for **Gerse**, a family-friendly game store. Admins manage the game catalog here, and the storefront ([Gerse-React](../gerse-react)) reads it through a small JSON API.
+The back office for **GameVerse**, a family-friendly game store. Admins manage the game catalog here, and the storefront ([Gerse-React](../gerse-react)) reads it through a small JSON API.
 
 Built for the Funtasya World Web Developer internship test (course material: *Laravel CRUD, back-end dasar*).
 
