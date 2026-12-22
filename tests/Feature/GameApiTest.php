@@ -74,6 +74,8 @@ class GameApiTest extends TestCase
 
         $this->getJson('/api/games?per_page=100')->assertJsonCount(20, 'data')->assertJsonStructure(['data', 'links', 'meta']);
         $this->getJson('/api/games?on_sale=1')->assertJsonCount(8, 'data');
+        // Same first game as the storefront's local copy, so the hero looks the same with and without the API
+        $this->getJson('/api/games')->assertJsonPath('data.0.slug', 'sky-garden-builders');
         $this->getJson('/api/games/turbo-snail-rally')->assertJsonPath('data.final_price', 14700);
     }
 

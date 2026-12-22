@@ -36,7 +36,8 @@ class GameSeeder extends Seeder
             ['Code the Castle', 'Education', 12, 99000, 0, 4.6, false, 'Learn the basics of programming by writing commands that build a castle, block by block.'],
         ];
 
-        foreach ($games as [$title, $genre, $age, $price, $discount, $rating, $featured, $description]) {
+        // Lists show the newest game first, so insert in reverse to keep the order above (the storefront's local copy uses it too)
+        foreach (array_reverse($games) as [$title, $genre, $age, $price, $discount, $rating, $featured, $description]) {
             Game::factory()->create([
                 'title' => $title,
                 'slug' => Str::slug($title),
