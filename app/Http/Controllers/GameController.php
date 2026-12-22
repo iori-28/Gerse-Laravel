@@ -6,6 +6,7 @@ use App\Http\Requests\StoreGameRequest;
 use App\Http\Requests\UpdateGameRequest;
 use App\Models\Game;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 
 class GameController extends Controller
@@ -14,22 +15,18 @@ class GameController extends Controller
         'latest' => ['created_at', 'desc'],
         'title' => ['title', 'asc'],
         'price' => ['price', 'asc'],
+        'discount' => ['discount_percent', 'desc'],
         'rating' => ['rating', 'desc'],
     ];
 
     public function index(Request $request)
     {
-        // Keep plain strings only: a URL like ?genre[]=x would otherwise crash the query and the view
+        // Keep plain strings only: a URL like ?genre[]=x would otherwise crash the view
         $filters = array_filter($request->only('search', 'genre', 'max_age', 'sort'), 'is_string');
-        $search = trim($filters['search'] ?? '');
-        $genre = $filters['genre'] ?? '';
-        $maxAge = (int) ($filters['max_age'] ?? 0);
         [$column, $direction] = self::SORTS[$filters['sort'] ?? 'latest'] ?? self::SORTS['latest'];
 
         $games = Game::query()
-            ->when($search, fn ($query) => $query->where('title', 'like', "%{$search}%"))
-            ->when($genre, fn ($query) => $query->where('genre', $genre))
-            ->when($maxAge, fn ($query) => $query->where('age_rating', '<=', $maxAge))
+            ->filter($filters)
             ->orderBy($column, $direction)
             ->orderByDesc('id')
             ->paginate(10)
@@ -48,7 +45,7 @@ class GameController extends Controller
             'games' => $games,
             'stats' => $stats,
             'filters' => $filters,
-            'filtered' => $search || $genre || $maxAge,
+            'filtered' => array_filter(Arr::except($filters, 'sort'), 'strlen') !== [],
         ]);
     }
 

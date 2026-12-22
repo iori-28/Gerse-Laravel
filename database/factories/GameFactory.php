@@ -25,7 +25,9 @@ class GameFactory extends Factory
             'genre' => fake()->randomElement(Game::GENRES),
             'age_rating' => fake()->randomElement([3, 7, 12]),
             'price' => fake()->randomElement([0, 49000, 99000, 149000, 199000, 299000]),
+            'discount_percent' => 0,
             'rating' => fake()->randomFloat(1, 3, 5),
+            'trailer_url' => null,
             'description' => fake()->paragraph(3),
             'is_featured' => fake()->boolean(25),
         ];
