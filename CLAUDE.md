@@ -3,29 +3,22 @@
 ## What this is
 Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
 - Applicant: **Rio Rasyha Syadzily**
-- Portal: `academy.funtasyaworld.com/status` (Step 3: Tes Kemampuan)
-- Deadline: **Thu 24 Dec 2026, 19.04 WIB** (target submit: **15.00 WIB**)
 - Course material: **"Laravel CRUD, back-end dasar"**
-- Submission: **public GitHub repo** (or Drive ZIP). Form can only be sent **once**, all links must be public without permission prompts. Optional process screenshots go in a public Google Drive folder.
 
 All three repos form one cohesive product, **GameVerse**:
 
-| Repo                          | Role                                                                        | Submission                            |
+| Repo                          | Role                                                                        | Where                                 |
 | ----------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
 | **Gerse-Laravel (this repo)** | Admin back office (CRUD) + read-only JSON API                               | Public GitHub repo                    |
 | Gerse-React                   | Customer storefront (dark gaming UI, consumes this API with local fallback) | Live Vercel URL + repo                |
 | Gerse-Tailwind                | Marketing landing page                                                      | Live Netlify URL + public GitHub repo |
 
-Reviewers score two things: complete coverage of the course material and overall craft ("semakin bagus karya, semakin besar peluang diterima"). Prioritize clean, working, visually refined output that Rio can defend in Step 4 (**Wawancara**).
-
-## How to help Rio (ship mode + interview-ready)
-- The deadline is tight: **write code directly** instead of walking step by step.
-- After every change, give a short recap (3–5 lines): **what changed, why, and how to verify** so Rio understands every design decision for the interview.
+## Working rules
 - Always run `php artisan test` and `vendor\bin\pint` after edits, and verify pages in a browser before claiming they work.
 - Commands are for **Windows PowerShell** (Laragon). Do NOT use Ubuntu/WSL (it cannot see Laragon's PHP).
 - Fix errors from the actual stack trace/root cause—never suppress warnings or skip validation.
 - **Never run `migrate:fresh` or wipe the local MySQL database without explicit confirmation.** Use additive migrations for schema updates.
-- Quality bar: no AI slop (no rainbow gradients, no emojis in UI, no lorem ipsum), crisp SVG icons if used, family-friendly catalog, accessible controls, phone-friendly layout.
+- Quality bar: no rainbow gradients, no emojis in the UI, no lorem ipsum, crisp SVG icons if used, family-friendly catalog, accessible controls, phone-friendly layout.
 
 ## Environment (verified)
 - Windows + **Laragon**, path: `C:\laragon\www\gerse\gerse-laravel`
@@ -54,7 +47,6 @@ The storefront (`gerse-react`) and landing page (`gerse-tailwind`) follow the da
 - Light theme only: keep `@custom-variant dark` class-based so Laravel pagination never flips dark with OS settings.
 
 ## Data Model & Shared API Contract (`games`)
-Current columns:
 
 | Column      | Type                           | Notes                                                                               |
 | ----------- | ------------------------------ | ----------------------------------------------------------------------------------- |
@@ -68,10 +60,8 @@ Current columns:
 | cover_image | string, nullable               | path on `public` disk                                                               |
 | description | text, nullable                 | family-friendly copy, no lorem ipsum                                                |
 | is_featured | boolean                        | default `false` (shown in storefront hero carousel)                                 |
-
-**Optional high-impact additive migration** (only if time allows before Thursday morning):
-- `discount_percent` (`unsignedTinyInteger`, default `0`, `0–90`) — powers the `GAMES ON PROMOTION` badges and strikethrough pricing in Gerse-React.
-- `trailer_url` (`string`, nullable, validated URL) — powers the trailer preview button on the storefront hero & detail page.
+| discount_percent | unsignedTinyInteger, default 0 | `0–90`, always `0` for a free game. Powers the promo badges and strikethrough prices |
+| trailer_url | string, nullable               | http(s) URL for the storefront trailer window                                       |
 
 **Gotcha:** `DatabaseSeeder` uses `WithoutModelEvents`, so `Game`'s `saving` hook does NOT fire during seeding. `GameFactory` must set `slug` explicitly.
 
@@ -96,7 +86,7 @@ Current columns:
   "is_featured": true
 }
 ```
-*(Keep existing `cover_url` accessor on the `Game` model if Blade views use it; expose `cover_image_url` in `GameResource` to match `gerse-react`. Only return `discount_percent`/`final_price`/`trailer_url` once migrated—or return `0` / `price` / `null` defaults until then.)*
+*(The model accessor is called `cover_url`; `GameResource` exposes it as `cover_image_url`.)*
 
 ## Conventions
 - Routes: `Route::resource('games', GameController::class)`; `/` redirects to `/games`.
@@ -121,21 +111,19 @@ Current columns:
 - [x] `/api/games` + `/api/games/{slug}` via `Api\GameController` + `GameResource`
 - [x] Initial README rewrite
 
-**Next (highest ROI before submission)**
-- [ ] Optional additive migration for `discount_percent` + `trailer_url`, updated Form Requests, views, factory, and `GameResource` (including `cover_image_url`) + matching tests
-- [ ] Confirm `gerse_laravel` local DB shows the clean 20 family-friendly demo games (no lorem ipsum)
-- [ ] Client-side image preview on `_form`, promo badge + featured toggle indicator in index table, and cyan accent polish in `app.css`
-- [ ] Verify `<x-game-cover>` fallback looks sharp on a fresh clone (or seed lightweight local covers)
-- [ ] Capture crisp desktop + mobile screenshots into `docs/*.png` and embed in README
-- [ ] Finalize commits (`gerseL:`) and push
+- [x] Discounts and trailer links: additive migration, Form Requests, views, `GameResource` and tests
+- [x] Cover preview, promo badge, featured badge, 404 page, cyan accents
+- [x] Fallback tile for games without a cover, checked on a fresh clone
+- [x] Desktop and phone screenshots in the README
 
-**Stretch (drop if not finished by Thu morning)**
-- [ ] Lightweight authentication (Laravel Breeze)
-- [ ] Live API deploy (Railway / Render free tier) so Gerse-React fetches live data
+**Open**
+- [ ] Local `gerse_laravel` database shows the 20 curated games
 
-## Before submitting
-- `php artisan test`, `vendor\bin\pint --test`, and `composer audit` are all clean.
-- `.env.example` has `DB_CONNECTION=mysql`, `DB_DATABASE=gerse_laravel`, **no password**, and sane defaults.
-- README includes: overview, screenshots, tech stack, API endpoint table + sample JSON response, "Modernized from the course" (Laravel 13, Tailwind v4), "Beyond the tutorial" highlights, and exact setup steps (`composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan migrate --seed`, `php artisan storage:link`, `npm install && npm run build`).
-- **Fresh-clone test**: clone into a temp folder, follow the README verbatim, and verify every page + `/api/games` works with no broken images.
-- Repo visibility is **public** (tested in incognito), and process screenshots link (if included) is Drive "Anyone with the link".
+**Later**
+- [ ] Login for the admin (needed before it goes on a public server)
+- [ ] Live API deploy, so Gerse-React can use live data
+
+## Release checks
+- `php artisan test`, `vendor\bin\pint --test` and `composer audit` are all clean.
+- `.env.example` has `DB_CONNECTION=mysql`, `DB_DATABASE=gerse_laravel` and **no password**.
+- **Fresh-clone test**: follow the README in a temp folder and verify every page and `/api/games` with no broken images.
