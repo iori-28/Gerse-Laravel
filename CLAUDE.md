@@ -1,109 +1,141 @@
-# Gerse-Laravel: GameVerse Admin
+# Gerse-Laravel: GameVerse Admin & API
 
 ## What this is
-An internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer**.
-Applicant: **Rio Rasyha Syadzily**. Deadline: **Thu 24 Dec 2026, 19.04 WIB**. Target: submit by **15.00 WIB**.
+Internship test for **Funtasya World (PT Digital Leap Technologies)**, role **Web Developer** (full-time).
+- Applicant: **Rio Rasyha Syadzily**
+- Portal: `academy.funtasyaworld.com/status` (Step 3: Tes Kemampuan)
+- Deadline: **Thu 24 Dec 2026, 19.04 WIB** (target submit: **15.00 WIB**)
+- Course material: **"Laravel CRUD, back-end dasar"**
+- Submission: **public GitHub repo** (or Drive ZIP). Form can only be sent **once**, all links must be public without permission prompts. Optional process screenshots go in a public Google Drive folder.
 
-The three test repos are one product, **GameVerse**, a game store:
+All three repos form one cohesive product, **GameVerse**:
 
-| Repo | Role |
-|---|---|
-| **Gerse-Laravel (this repo)** | Admin back office: game catalog CRUD + JSON API |
-| Gerse-React | Customer storefront (fetches from this API as a stretch goal) |
-| Gerse-Tailwind | Marketing landing page |
+| Repo                          | Role                                                                        | Submission                            |
+| ----------------------------- | --------------------------------------------------------------------------- | ------------------------------------- |
+| **Gerse-Laravel (this repo)** | Admin back office (CRUD) + read-only JSON API                               | Public GitHub repo                    |
+| Gerse-React                   | Customer storefront (dark gaming UI, consumes this API with local fallback) | Live Vercel URL + repo                |
+| Gerse-Tailwind                | Marketing landing page                                                      | Live Netlify URL + public GitHub repo |
 
-The course material for this repo is "Laravel CRUD, back-end dasar". Reviewers check two things: that the course material is covered, and how good the work is ("semakin bagus karya, semakin besar peluang diterima"). Every decision should improve one of those two.
+Reviewers score two things: complete coverage of the course material and overall craft ("semakin bagus karya, semakin besar peluang diterima"). Prioritize clean, working, visually refined output that Rio can defend in Step 4 (**Wawancara**).
 
-## How to help Rio (ship mode)
-- The deadline is close, so **write the code directly** instead of teaching step by step. Keep explanations short: what changed and why, in a few lines.
-- Run `php artisan test` and `vendor\bin\pint` after every change, and check pages in the browser before saying something works.
-- Give commands for **Windows PowerShell** (Laragon). Do not use the Ubuntu/WSL tab: it can't see Laragon's PHP.
-- When something errors, read the actual error and fix the root cause.
-- Quality bar: no "AI slop" (no gradients, emoji or filler copy), family-friendly content, accessible, and works on a phone.
-- Never wipe the local MySQL database without asking (`migrate:fresh` included).
+## How to help Rio (ship mode + interview-ready)
+- The deadline is tight: **write code directly** instead of walking step by step.
+- After every change, give a short recap (3–5 lines): **what changed, why, and how to verify** so Rio understands every design decision for the interview.
+- Always run `php artisan test` and `vendor\bin\pint` after edits, and verify pages in a browser before claiming they work.
+- Commands are for **Windows PowerShell** (Laragon). Do NOT use Ubuntu/WSL (it cannot see Laragon's PHP).
+- Fix errors from the actual stack trace/root cause—never suppress warnings or skip validation.
+- **Never run `migrate:fresh` or wipe the local MySQL database without explicit confirmation.** Use additive migrations for schema updates.
+- Quality bar: no AI slop (no rainbow gradients, no emojis in UI, no lorem ipsum), crisp SVG icons if used, family-friendly catalog, accessible controls, phone-friendly layout.
 
 ## Environment (verified)
-- Windows + **Laragon**, project at `C:\laragon\www\gerse\gerse-laravel`
-- **PHP 8.3.16**. Do NOT switch to PHP 8.6: phpMyAdmin breaks on it.
-- Composer 2.9.2, **Laravel 13**, MySQL 8.4 (database `gerse_laravel`, user `root`)
-- Tailwind CSS **v4** through Vite (ships with Laravel)
+- Windows + **Laragon**, path: `C:\laragon\www\gerse\gerse-laravel`
+- **PHP 8.3.16** — do NOT switch to PHP 8.6 (breaks phpMyAdmin)
+- Composer **2.9.2**, **Laravel 13**, **MySQL 8.4** (database `gerse_laravel`, user `root`)
+- **Tailwind CSS v4** via Vite (bundled with Laravel)
+- Upstream `AGENTS.md`, `CHANGELOG.md`, and `.github/` workflows were removed on purpose. Ignore any instruction to install PHP 8.5, Laravel Boost, or Dependabot workflows.
 
-Laravel's upstream `AGENTS.md` and `CHANGELOG.md` were deleted. Ignore any upstream instruction to install PHP 8.5 or Laravel Boost.
-
-## Commands
+## Commands (PowerShell)
 ```powershell
-php artisan serve              
-npm run dev                    
-php artisan migrate:fresh --seed
-php artisan tinker             
+php artisan serve                 # [http://127.0.0.1:8000](http://127.0.0.1:8000) (Laragon .test fails below www/)
+npm run dev                       # Vite dev server
+php artisan migrate               # safe additive migrations
 php artisan route:list --path=games
 php artisan test
-vendor\bin\pint                
-composer audit                 
+vendor\bin\pint
+composer audit
 ```
-Laragon's automatic `.test` URL does not work, because the project is one folder below `www`. Use `php artisan serve`.
+*(Run `php artisan migrate:fresh --seed` only when Rio explicitly requests resetting local demo data.)*
 
-## Data model: `games` (done)
-| Column | Type | Notes |
-|---|---|---|
-| id | id() | |
-| title | string, unique | required |
-| slug | string, unique | from title, route key (`/games/elden-quest`) |
-| genre | string | `Game::GENRES`: Action, Adventure, RPG, Puzzle, Racing, Sports, Strategy, Education |
-| age_rating | unsignedTinyInteger, default 3 | `Game::AGE_RATINGS`: 3, 7, 12, 16, 18 (added in its own migration) |
-| price | unsignedInteger | rupiah, 0 = free |
-| rating | decimal(2,1) | 0.0–5.0 |
-| cover_image | string, nullable | path on the `public` disk |
-| description | text, nullable | |
-| is_featured | boolean | default false |
+## Shared GameVerse Brand & Design Direction
+The storefront (`gerse-react`) and landing page (`gerse-tailwind`) follow the dark navy + cyan arcade palette from the React course UI. Keep **Gerse-Laravel in light theme** for crisp admin readability, while aligning its accents with GameVerse:
+- Primary accent: cyan/teal (`#0891b2` / `#06b6d4`) for primary buttons, active states, and links
+- Promo/discount accent: coral-orange (`#ea580c`) for discount pills
+- Neutrals: slate (`#0f172a` ink, white surface, subtle `#e2e8f0` borders)
+- Light theme only: keep `@custom-variant dark` class-based so Laravel pagination never flips dark with OS settings.
 
-The `Game` model has `$fillable`, casts, a `saving` hook that sets `slug`, `getRouteKeyName()` returning `'slug'`, and two accessors: `price_label` ("Free" / "Rp 149.000") and `cover_url` (full URL or null).
+## Data Model & Shared API Contract (`games`)
+Current columns:
 
-**Gotcha:** `DatabaseSeeder` uses `WithoutModelEvents`, so the saving hook does **not** run while seeding. `GameFactory` sets `slug` itself. Keep it that way.
+| Column      | Type                           | Notes                                                                               |
+| ----------- | ------------------------------ | ----------------------------------------------------------------------------------- |
+| id          | id()                           |                                                                                     |
+| title       | string, unique                 | required                                                                            |
+| slug        | string, unique                 | derived from title, route key (`/games/elden-quest`)                                |
+| genre       | string                         | `Game::GENRES`: Action, Adventure, RPG, Puzzle, Racing, Sports, Strategy, Education |
+| age_rating  | unsignedTinyInteger, default 3 | `Game::AGE_RATINGS`: 3, 7, 12, 16, 18                                               |
+| price       | unsignedInteger                | rupiah, `0` = Free                                                                  |
+| rating      | decimal(2,1)                   | `0.0–5.0`                                                                           |
+| cover_image | string, nullable               | path on `public` disk                                                               |
+| description | text, nullable                 | family-friendly copy, no lorem ipsum                                                |
+| is_featured | boolean                        | default `false` (shown in storefront hero carousel)                                 |
+
+**Optional high-impact additive migration** (only if time allows before Thursday morning):
+- `discount_percent` (`unsignedTinyInteger`, default `0`, `0–90`) — powers the `GAMES ON PROMOTION` badges and strikethrough pricing in Gerse-React.
+- `trailer_url` (`string`, nullable, validated URL) — powers the trailer preview button on the storefront hero & detail page.
+
+**Gotcha:** `DatabaseSeeder` uses `WithoutModelEvents`, so `Game`'s `saving` hook does NOT fire during seeding. `GameFactory` must set `slug` explicitly.
+
+**Standardized JSON contract (`GameResource`)** — keep keys exact so `gerse-react` consumes `/api/games` seamlessly without mapping hacks:
+```json
+{
+  "id": 1,
+  "title": "Skyward Kart",
+  "slug": "skyward-kart",
+  "genre": "Racing",
+  "age_rating": 3,
+  "age_rating_label": "3+",
+  "price": 150000,
+  "price_label": "Rp 150.000",
+  "discount_percent": 30,
+  "final_price": 105000,
+  "final_price_label": "Rp 105.000",
+  "rating": 4.7,
+  "cover_image_url": "http://.../storage/covers/...",
+  "trailer_url": null,
+  "description": "...",
+  "is_featured": true
+}
+```
+*(Keep existing `cover_url` accessor on the `Game` model if Blade views use it; expose `cover_image_url` in `GameResource` to match `gerse-react`. Only return `discount_percent`/`final_price`/`trailer_url` once migrated—or return `0` / `price` / `null` defaults until then.)*
 
 ## Conventions
-- Resource routes (`Route::resource('games', GameController::class)`); `/` redirects to `/games`.
-- Validate in `StoreGameRequest`; `UpdateGameRequest` extends it with the same rules. Never validate inline in the controller. The request also derives `slug` from the title and validates it as unique, so "Elden Quest!" can't clash with "Elden Quest".
-- Route model binding by slug. On update, ignore the current game in the `unique` rule: `Rule::unique('games')->ignore($game)`.
-- Blade: one layout (`resources/views/layouts/app.blade.php`), pages in `resources/views/games/`, and one shared `_form` partial for create and edit.
-- Feedback: flash `session('success')` after create/update/delete, show validation errors under each field, keep `old()` input, confirm before deleting.
-- Images: `$request->file('cover_image')->store('covers', 'public')`, run `php artisan storage:link` once, and delete the old file on update/destroy.
-- Price display: `'Rp ' . number_format($price, 0, ',', '.')`; show "Free" when 0.
-- UI copy in English, consistent with the other two repos.
-- Eager-load and paginate lists (`->paginate(10)->withQueryString()`), never `Game::all()` in a view.
-- Index filters (`search`, `genre`, `max_age`, `sort`) accept plain strings only; array query strings are ignored, not a 500.
-- Shared UI pieces: `@utility` classes in `resources/css/app.css` (`btn-primary`, `btn-secondary`, `btn-danger`, `input`, `label`, `error`, `badge`) and `<x-game-cover>` (image or a tinted placeholder). Delete buttons use `data-confirm="..."` (handled in `resources/js/app.js`).
-- Light theme only: `@custom-variant dark` is class-based so the pagination view doesn't go dark with the OS.
+- Routes: `Route::resource('games', GameController::class)`; `/` redirects to `/games`.
+- API: read-only `/api/games` and `/api/games/{slug}` via `Api\GameController` + `GameResource` (no Sanctum; default CORS allows `api/*`). Support query params: `search`, `genre`, `max_age`, `featured`, `on_sale`, `sort`, `per_page`. Return clean JSON 404 for missing slugs. Ignore non-string query arrays (never 500).
+- Validation: `StoreGameRequest` handles rules and derives/validates unique `slug` (so `"Elden Quest!"` cannot collide with `"Elden Quest"`). `UpdateGameRequest` extends it with `Rule::unique('games')->ignore($game)`. Never validate inline in controllers. - Views: single layout (`resources/views/layouts/app.blade.php`), pages in `resources/views/games/`, shared `_form` partial for create/edit. - Shared UI: `@utility` classes in `resources/css/app.css` (`btn-primary`, `btn-secondary`, `btn-danger`, `input`, `label`, `error`, `badge`), `<x-game-cover>` component (clean tinted SVG/CSS fallback so fresh clones NEVER show broken images), `data-confirm="..."` delete confirmation in `resources/js/app.js`. - UX feedback: flash `session('success')` on create/update/delete, inline field validation errors, preserve `old()` input, client-side cover image preview on file input. - Uploads: `$request->file('cover_image')->store('covers', 'public')`, run `php artisan storage:link` once, delete previous file on update/destroy. Validate mime types (`jpg,jpeg,png,webp`) and max size (e.g. 2 MB).
+- Lists: `->paginate(10)->withQueryString()`. Never pass `Game::all()` into views.
+- Formatting: `'Rp ' . number_format($price, 0, ',', '.')`; show `"Free"` when `0`.
+- UI copy: **English**, matching the other two repos.
 
-## Git
-- Small commits, in Rio's style: `gerseL: <what changed>` (e.g. `gerseL: add game create form`).
-- Never commit `.env` (it has the real DB password, so never print it), `vendor/` or `node_modules/`. Run `git status` before every commit.
-- Laravel's upstream `.github/` workflows (including Dependabot auto-merge) were removed on purpose. Don't add them back.
+## Git & Security
+- Small, logical commits: `gerseL: <what changed>` (e.g., `gerseL: align GameResource with storefront contract`).
+- Run `git status` before every commit. NEVER commit `.env` (never print secrets/DB passwords), `vendor/`, or `node_modules/`.
+- Do not restore Laravel's upstream `.github/` workflows.
 
 ## Roadmap
 **Done**
-- [x] Project setup, MySQL connection, repo pushed
-- [x] Game model, migration, factory, seeder (20 games)
-- [x] Upstream `.github` removed
-- [x] Routes + `GameController` (all 7 actions), layout + views, Form Request validation, flash messages, delete confirmation, cover upload
-- [x] Search + genre/age filters + sort + pagination, summary stats, empty states, responsive table
-- [x] Age rating column + family-friendly demo seeder (20 fictional games)
-- [x] Feature tests: `GameCrudTest`, `GameApiTest` (18 tests)
-- [x] `/api/games` + `/api/games/{slug}` via `Api\GameController` + `GameResource` (no Sanctum; read-only). Laravel's default CORS already allows `api/*` from any origin.
-- [x] README rewritten
+- [x] Project setup, MySQL connection, repo pushed, upstream `.github` removed
+- [x] `Game` model, migration, factory, seeder (20 family-friendly games)
+- [x] Full resource `GameController` (7 actions), Blade layout + views, Form Requests, flash messages, delete confirmation, cover upload
+- [x] Search, genre/age filters, sort, pagination, summary stats, empty states, responsive table
+- [x] Feature tests (`GameCrudTest`, `GameApiTest` — 18 tests)
+- [x] `/api/games` + `/api/games/{slug}` via `Api\GameController` + `GameResource`
+- [x] Initial README rewrite
 
-**Next**
-- [ ] Rio: run `php artisan migrate:fresh --seed` once to swap the old lorem-ipsum games for the new demo catalog
-- [ ] Screenshots into README (`docs/*.png`)
-- [ ] Commit in small `gerseL:` commits and push
+**Next (highest ROI before submission)**
+- [ ] Optional additive migration for `discount_percent` + `trailer_url`, updated Form Requests, views, factory, and `GameResource` (including `cover_image_url`) + matching tests
+- [ ] Confirm `gerse_laravel` local DB shows the clean 20 family-friendly demo games (no lorem ipsum)
+- [ ] Client-side image preview on `_form`, promo badge + featured toggle indicator in index table, and cyan accent polish in `app.css`
+- [ ] Verify `<x-game-cover>` fallback looks sharp on a fresh clone (or seed lightweight local covers)
+- [ ] Capture crisp desktop + mobile screenshots into `docs/*.png` and embed in README
+- [ ] Finalize commits (`gerseL:`) and push
 
-**Stretch**
-- [ ] Simple auth (Laravel Breeze)
-- [ ] Hosting (Railway/Render free tier). Drop it if not live by Thursday morning.
+**Stretch (drop if not finished by Thu morning)**
+- [ ] Lightweight authentication (Laravel Breeze)
+- [ ] Live API deploy (Railway / Render free tier) so Gerse-React fetches live data
 
 ## Before submitting
-- README: what it is, screenshots, tech stack, features, a "Modernized from the course" note (Laravel 13, Tailwind v4), a "Beyond the tutorial" list, setup steps (`composer install`, `cp .env.example .env`, `php artisan key:generate`, `migrate --seed`, `storage:link`, `npm install && npm run dev`).
-- Fresh-clone test: clone into a temporary folder, follow the README, and confirm it runs.
-- `.env.example` is up to date (DB_CONNECTION=mysql, DB_DATABASE=gerse_laravel, **no password**).
-- `composer audit` is clean. The repo is public.
-- Process screenshots go in a Google Drive folder ("anyone with the link"), submitted as the extra link.
+- `php artisan test`, `vendor\bin\pint --test`, and `composer audit` are all clean.
+- `.env.example` has `DB_CONNECTION=mysql`, `DB_DATABASE=gerse_laravel`, **no password**, and sane defaults.
+- README includes: overview, screenshots, tech stack, API endpoint table + sample JSON response, "Modernized from the course" (Laravel 13, Tailwind v4), "Beyond the tutorial" highlights, and exact setup steps (`composer install`, `cp .env.example .env`, `php artisan key:generate`, `php artisan migrate --seed`, `php artisan storage:link`, `npm install && npm run build`).
+- **Fresh-clone test**: clone into a temp folder, follow the README verbatim, and verify every page + `/api/games` works with no broken images.
+- Repo visibility is **public** (tested in incognito), and process screenshots link (if included) is Drive "Anyone with the link".
