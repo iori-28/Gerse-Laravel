@@ -38,6 +38,8 @@ Laravel 13 · PHP 8.3 · MySQL 8.4 · Blade · Tailwind CSS v4 · Vite · PHPUni
 
 You need PHP 8.3+, Composer, Node.js and MySQL. [Laragon](https://laragon.org) includes PHP, Composer and MySQL.
 
+Enable PHP's `zip` extension first (Laragon: Menu > PHP > Extensions > zip, or remove the `;` before `extension=zip` in `php.ini`). Without it, Composer clones every package with Git, which is slow and can fail with "Filename too long" on Windows.
+
 ```powershell
 git clone https://github.com/iori-28/Gerse-Laravel.git gerse-laravel
 cd gerse-laravel
