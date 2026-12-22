@@ -80,7 +80,7 @@ class GameApiTest extends TestCase
     public function test_index_filters(): void
     {
         $this->game('Robo Recycle', ['genre' => 'Puzzle', 'age_rating' => 3, 'is_featured' => true]);
-        $this->game('Robo Racer', ['genre' => 'Racing', 'age_rating' => 12, 'price' => 100000, 'discount_percent' => 10]);
+        $this->game('Robo Racer', ['genre' => 'Racing', 'age_rating' => 12, 'is_featured' => false, 'price' => 100000, 'discount_percent' => 10]);
 
         $this->assertSame(['Robo Racer'], $this->titles('search=racer'));
         $this->assertSame(['Robo Recycle'], $this->titles('genre=Puzzle'));
