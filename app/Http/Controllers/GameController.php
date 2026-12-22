@@ -32,6 +32,11 @@ class GameController extends Controller
             ->paginate(10)
             ->withQueryString();
 
+        // A page past the end (an old link, or games deleted since) is not an empty catalog
+        if ($games->isEmpty() && $games->currentPage() > 1) {
+            return redirect($games->url($games->lastPage()));
+        }
+
         // One query for the whole summary row
         $stats = Game::toBase()->selectRaw('
             count(*) as total,

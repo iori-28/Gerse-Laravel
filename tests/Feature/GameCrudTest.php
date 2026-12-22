@@ -283,6 +283,15 @@ class GameCrudTest extends TestCase
         $this->get('/games')->assertSee('data-confirm="Delete &quot;Bakery Rush&quot;?', false);
     }
 
+    public function test_page_past_the_end_goes_to_the_last_page(): void
+    {
+        Game::factory()->count(11)->create(['genre' => 'Puzzle']);
+
+        $this->get('/games?genre=Puzzle&page=99')->assertRedirect('/games?genre=Puzzle&page=2');
+        $this->get('/games?genre=Racing&page=99')->assertRedirect('/games?genre=Racing&page=1');
+        $this->get('/games?genre=Racing&page=1')->assertOk()->assertSee('No games found');
+    }
+
     public function test_missing_page_uses_the_admin_layout(): void
     {
         $this->get('/games/does-not-exist')->assertNotFound()->assertSee('Page not found')->assertSee('Back to games');
