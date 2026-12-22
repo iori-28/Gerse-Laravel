@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@hasSection('title')@yield('title') · @endif GameVerse Admin</title>
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -18,9 +19,7 @@
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <a href="{{ route('games.index') }}"
                 class="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
-                <span
-                    class="grid size-8 place-items-center rounded-lg bg-accent font-display text-sm font-bold text-ink"
-                    aria-hidden="true">GV</span>
+                <img src="{{ asset('favicon.svg') }}" alt="" width="32" height="32">
                 <span class="font-display text-lg font-semibold whitespace-nowrap">GameVerse <span
                         class="hidden font-normal text-slate-500 sm:inline">Admin</span></span>
             </a>
