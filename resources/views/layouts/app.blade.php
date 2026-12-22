@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GameVerse Admin</title>
+    <title>@hasSection('title')@yield('title') · @endif GameVerse Admin</title>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -19,7 +19,7 @@
             <a href="{{ route('games.index') }}"
                 class="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-primary">
                 <span
-                    class="grid size-8 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-white"
+                    class="grid size-8 place-items-center rounded-lg bg-accent font-display text-sm font-bold text-ink"
                     aria-hidden="true">GV</span>
                 <span class="font-display text-lg font-semibold whitespace-nowrap">GameVerse <span
                         class="hidden font-normal text-slate-500 sm:inline">Admin</span></span>

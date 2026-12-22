@@ -26,6 +26,7 @@ class GameCrudTest extends TestCase
             'genre' => 'Strategy',
             'age_rating' => 3,
             'price' => 99000,
+            'discount_percent' => 20,
             'rating' => 4.5,
             'description' => 'Grow floating islands.',
             'is_featured' => '1',
@@ -132,7 +133,7 @@ class GameCrudTest extends TestCase
         $cover = UploadedFile::fake()->image('old.jpg')->store('covers', 'public');
         $game = Game::factory()->create(['title' => 'Ocean Ranger', 'slug' => 'ocean-ranger', 'cover_image' => $cover]);
 
-        $this->put("/games/{$game->slug}", $this->validData(['title' => 'Ocean Ranger', 'price' => 0]))
+        $this->put("/games/{$game->slug}", $this->validData(['title' => 'Ocean Ranger', 'price' => 0, 'discount_percent' => 0]))
             ->assertRedirect('/games/ocean-ranger')
             ->assertSessionHasNoErrors();
 
@@ -178,5 +179,111 @@ class GameCrudTest extends TestCase
 
         $this->assertModelMissing($game);
         Storage::disk('public')->assertMissing($cover);
+    }
+
+    public function test_store_saves_discount_and_trailer_and_show_displays_them(): void
+    {
+        $this->post('/games', $this->validData(['trailer_url' => 'https://example.com/trailer']))->assertSessionHasNoErrors();
+
+        $this->get('/games/sky-garden-builders')
+            ->assertSee('-20%')
+            ->assertSee('Rp 99.000')
+            ->assertSee('Rp 79.200')
+            ->assertSee('href="https://example.com/trailer"', false);
+    }
+
+    public function test_discount_must_be_a_whole_number_from_0_to_90(): void
+    {
+        foreach ([null, -1, 91, 12.5, 'half'] as $discount) {
+            $this->post('/games', $this->validData(['discount_percent' => $discount]))->assertSessionHasErrors('discount_percent');
+        }
+
+        $this->post('/games', $this->validData(['discount_percent' => 90]))->assertSessionHasNoErrors();
+    }
+
+    public function test_free_game_cannot_have_a_discount(): void
+    {
+        $this->post('/games', $this->validData(['price' => '0', 'discount_percent' => '10']))
+            ->assertSessionHasErrors(['discount_percent' => 'A free game cannot have a discount.']);
+    }
+
+    public function test_trailer_must_be_an_http_link(): void
+    {
+        foreach (['javascript:alert(1)', 'ftp://example.com/a', 'not a link', 'https://example.com/'.str_repeat('a', 255)] as $url) {
+            $this->post('/games', $this->validData(['trailer_url' => $url]))->assertSessionHasErrors('trailer_url');
+        }
+
+        $this->post('/games', $this->validData(['trailer_url' => '']))->assertSessionHasNoErrors();
+        $this->assertNull(Game::firstOrFail()->trailer_url);
+    }
+
+    public function test_array_title_is_a_validation_error(): void
+    {
+        $this->postJson('/games', $this->validData(['title' => ['x']]))->assertJsonValidationErrors('title');
+    }
+
+    public function test_failed_update_keeps_old_input_and_current_cover(): void
+    {
+        $cover = UploadedFile::fake()->image('old.jpg')->store('covers', 'public');
+        $game = Game::factory()->create(['title' => 'Kite Festival', 'slug' => 'kite-festival', 'cover_image' => $cover]);
+
+        $this->followingRedirects()
+            ->from('/games/kite-festival/edit')
+            ->put('/games/kite-festival', $this->validData([
+                'title' => 'Kite Party',
+                'discount_percent' => 95,
+                'trailer_url' => 'https://example.com/kites',
+                'cover_image' => UploadedFile::fake()->image('new.jpg'),
+            ]))
+            ->assertSee('value="Kite Party"', false)
+            ->assertSee('value="95"', false)
+            ->assertSee('value="https://example.com/kites"', false)
+            ->assertSee('id="discount_percent-error"', false);
+
+        $this->assertSame($cover, $game->fresh()->cover_image);
+        $this->assertSame([$cover], Storage::disk('public')->allFiles());
+    }
+
+    public function test_cover_larger_than_2_mb_is_rejected(): void
+    {
+        $this->post('/games', $this->validData(['cover_image' => UploadedFile::fake()->image('big.jpg')->size(2049)]))
+            ->assertSessionHasErrors(['cover_image' => 'The cover image must be 2 MB or smaller.']);
+    }
+
+    public function test_update_rejects_title_with_another_games_slug(): void
+    {
+        Game::factory()->create(['title' => 'Elden Quest', 'slug' => 'elden-quest']);
+        $game = Game::factory()->create();
+
+        $this->put("/games/{$game->slug}", $this->validData(['title' => 'Elden Quest!']))->assertSessionHasErrors('slug');
+    }
+
+    public function test_pagination_links_keep_filters(): void
+    {
+        Game::factory()->count(11)->create(['genre' => 'Puzzle']);
+
+        $this->get('/games?genre=Puzzle&sort=title')->assertSee('genre=Puzzle&amp;sort=title&amp;page=2', false);
+    }
+
+    public function test_index_shows_promo_and_featured_badges(): void
+    {
+        Game::factory()->create(['price' => 100000, 'discount_percent' => 0, 'is_featured' => false]);
+        $this->get('/games')->assertDontSee('Original price')->assertDontSee('<path d="M10 1.8', false);
+
+        Game::factory()->create(['price' => 100000, 'discount_percent' => 35, 'is_featured' => true]);
+        $this->get('/games')->assertSee('-35%')->assertSee('Rp 65.000')->assertSee('<path d="M10 1.8', false);
+    }
+
+    public function test_index_shows_empty_state_and_delete_confirmation(): void
+    {
+        $this->get('/games')->assertSee('The catalog is empty');
+
+        Game::factory()->create(['title' => 'Bakery Rush', 'slug' => 'bakery-rush']);
+        $this->get('/games')->assertSee('data-confirm="Delete &quot;Bakery Rush&quot;?', false);
+    }
+
+    public function test_missing_page_uses_the_admin_layout(): void
+    {
+        $this->get('/games/does-not-exist')->assertNotFound()->assertSee('Page not found')->assertSee('Back to games');
     }
 }

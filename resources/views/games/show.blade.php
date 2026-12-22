@@ -13,7 +13,7 @@
                 <span class="badge bg-slate-50 text-slate-700 ring-slate-200">{{ $game->genre }}</span>
                 <span class="badge bg-slate-50 text-slate-700 ring-slate-200">Ages {{ $game->age_rating }}+</span>
                 @if ($game->is_featured)
-                    <span class="badge bg-amber-50 text-amber-800 ring-amber-200">Featured</span>
+                    <x-featured-badge />
                 @endif
             </div>
 
@@ -22,7 +22,7 @@
             <dl class="mt-4 grid grid-cols-2 gap-4 border-y border-slate-100 py-4">
                 <div>
                     <dt class="text-sm text-slate-600">Price</dt>
-                    <dd @class(['mt-0.5 font-display text-xl font-semibold', 'text-emerald-700' => $game->price === 0])>{{ $game->price_label }}</dd>
+                    <dd class="mt-0.5 font-display text-xl font-semibold"><x-game-price :game="$game" /></dd>
                 </div>
                 <div>
                     <dt class="text-sm text-slate-600">Rating</dt>
@@ -37,6 +37,12 @@
                     <p class="text-slate-500 italic">No description yet.</p>
                 @endif
             </div>
+
+            @if ($game->trailer_url)
+                <p class="mt-4 text-sm">
+                    <a href="{{ $game->trailer_url }}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary underline hover:text-primary-dark">Watch trailer<span class="sr-only"> (opens in a new tab)</span></a>
+                </p>
+            @endif
 
             <p class="mt-6 text-xs text-slate-500">
                 Added {{ $game->created_at->format('j M Y') }} · Last updated {{ $game->updated_at->diffForHumans() }} ·

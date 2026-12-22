@@ -6,14 +6,14 @@
 /* Light-only admin: stop Laravel's pagination view from switching to dark with the OS theme */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Brand: same values as Gerse-Tailwind and Gerse-React */
+/* Brand: a darker shade of the GameVerse cyan, because white text on #0891b2 is only 3.7:1 (AA needs 4.5:1) */
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Poppins', var(--font-sans);
-    --color-primary: #7c3aed;
-    --color-primary-dark: #6d28d9;
-    --color-accent: #f59e0b;
+    --color-primary: #0e7490;
+    --color-primary-dark: #155e75;
+    --color-accent: #06b6d4;
     --color-ink: #0f172a;
 }
 

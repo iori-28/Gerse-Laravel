@@ -51,7 +51,7 @@
         <div>
             <label for="sort" class="label">Sort by</label>
             <select id="sort" name="sort" class="input">
-                @foreach (['latest' => 'Newest first', 'title' => 'Title A–Z', 'price' => 'Price, low to high', 'rating' => 'Highest rated'] as $value => $label)
+                @foreach (['latest' => 'Newest first', 'title' => 'Title A–Z', 'price' => 'Price, low to high', 'discount' => 'Biggest discount', 'rating' => 'Highest rated'] as $value => $label)
                     <option value="{{ $value }}" @selected(($filters['sort'] ?? 'latest') === $value)>{{ $label }}</option>
                 @endforeach
             </select>
@@ -106,14 +106,14 @@
                                         <a href="{{ route('games.show', $game) }}"
                                             class="font-medium text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">{{ $game->title }}</a>
                                         @if ($game->is_featured)
-                                            <span
-                                                class="badge ml-1 bg-amber-50 text-amber-800 ring-amber-200">Featured</span>
+                                            <x-featured-badge class="ml-1" />
                                         @endif
                                         {{-- Compact details for small screens, where those columns are hidden --}}
                                         <p class="mt-0.5 text-xs text-slate-500 md:hidden">
                                             {{ $game->genre }} · Ages {{ $game->age_rating }}+<span class="sm:hidden"> ·
-                                                {{ $game->price_label }} · {{ $game->rating }} / 5</span>
+                                                {{ $game->rating }} / 5</span>
                                         </p>
+                                        <x-game-price :game="$game" class="mt-1 text-sm sm:hidden" />
                                     </div>
                                 </div>
                             </td>
@@ -123,7 +123,7 @@
                                     class="badge bg-slate-50 text-slate-700 ring-slate-200">{{ $game->age_rating }}+</span>
                             </td>
                             <td class="hidden px-4 py-3 whitespace-nowrap sm:table-cell">
-                                <span @class(['font-medium text-emerald-700' => $game->price === 0])>{{ $game->price_label }}</span>
+                                <x-game-price :game="$game" />
                             </td>
                             <td class="hidden px-4 py-3 whitespace-nowrap text-slate-700 sm:table-cell">{{ $game->rating }}
                                 / 5</td>

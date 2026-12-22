@@ -16,9 +16,9 @@
 
 @if ($game->cover_url)
     <img src="{{ $game->cover_url }}" alt="Cover of {{ $game->title }}" loading="lazy"
-        {{ $attributes->merge(['class' => 'aspect-[4/3] rounded-lg object-cover bg-slate-100']) }}>
+        {{ $attributes->merge(['class' => 'aspect-video rounded-lg object-cover bg-slate-100']) }}>
 @else
-    <div {{ $attributes->merge(['class' => "grid aspect-[4/3] place-items-center rounded-lg font-display font-semibold $tint"]) }} aria-hidden="true">
+    <div {{ $attributes->merge(['class' => "grid aspect-video place-items-center rounded-lg font-display font-semibold $tint"]) }} aria-hidden="true">
         {{ Str::upper(Str::substr($game->title, 0, 1)) }}
     </div>
 @endif
